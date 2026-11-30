@@ -1,0 +1,3031 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Consulta y Simulador ICFES · Universidad del Magdalena</title>
+  <style>
+    /* ==========================================================================
+       SISTEMA DE DISEÑO INSTITUCIONAL - UNIVERSIDAD DEL MAGDALENA (CSS PURO)
+       ========================================================================== */
+    :root {
+      --azul-primario: #003A70;
+      --azul-oscuro: #00264D;
+      --azul-medio: #00509D;
+      --azul-claro: #E8F0F8;
+      --azul-borde: #BFD6EC;
+      --dorado: #F59E0B;
+      --dorado-oscuro: #B45309;
+      --dorado-claro: #FEF3C7;
+      --fondo-app: #F1F5F9;
+      --superficie: #FFFFFF;
+      --borde: #E2E8F0;
+      --texto-principal: #0F172A;
+      --texto-secundario: #475569;
+      --texto-suave: #64748B;
+      --verde: #059669;
+      --verde-claro: #ECFDF5;
+      --verde-borde: #A7F3D0;
+      --rojo: #DC2626;
+      --rojo-claro: #FEF2F2;
+      --rojo-borde: #FECACA;
+      --sombra-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --sombra-md: 0 4px 12px rgba(0, 38, 77, 0.08);
+      --sombra-lg: 0 12px 28px rgba(0, 38, 77, 0.14);
+      --radio-md: 10px;
+      --radio-lg: 14px;
+      --radio-xl: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--fondo-app);
+      color: var(--texto-principal);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       BARRA SUPERIOR Y CABECERA INSTITUCIONAL
+       ========================================================================== */
+    .top-bar {
+      background-color: var(--azul-oscuro);
+      color: #E2E8F0;
+      font-size: 0.78rem;
+      padding: 0.45rem 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .top-bar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .badge-req {
+      background-color: rgba(245, 158, 11, 0.18);
+      color: #FCD34D;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .badge-sync {
+      background-color: rgba(16, 185, 129, 0.18);
+      color: #6EE7B7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      font-weight: 600;
+      margin-left: 0.35rem;
+    }
+
+    .main-header {
+      background: linear-gradient(135deg, var(--azul-primario) 0%, var(--azul-oscuro) 100%);
+      color: #FFFFFF;
+      padding: 1.25rem 0 0 0;
+      box-shadow: var(--sombra-md);
+      position: relative;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.95rem;
+    }
+
+    .brand-shield {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, var(--dorado), #D97706);
+      color: var(--azul-oscuro);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+    }
+
+    .brand-text p {
+      font-size: 0.85rem;
+      color: #CBD5E1;
+      margin-top: 0.1rem;
+    }
+
+    .btn-ai-trigger {
+      background-color: var(--dorado);
+      color: var(--azul-oscuro);
+      border: none;
+      padding: 0.65rem 1.1rem;
+      border-radius: var(--radio-md);
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-ai-trigger:hover {
+      background-color: #FBBF24;
+      transform: translateY(-1px);
+    }
+
+    /* Navegación por Pestañas */
+    .nav-tabs {
+      display: flex;
+      gap: 0.35rem;
+      overflow-x: auto;
+      padding-bottom: 0;
+    }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #E2E8F0;
+      border: none;
+      padding: 0.8rem 1.25rem;
+      border-radius: 10px 10px 0 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+    }
+
+    .tab-btn.active {
+      background-color: var(--fondo-app);
+      color: var(--azul-primario);
+      font-weight: 700;
+      box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    /* ==========================================================================
+       CONTENIDO PRINCIPAL Y TARJETAS
+       ========================================================================== */
+    main {
+      flex: 1;
+      padding: 1.5rem 0 3rem 0;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background-color: var(--superficie);
+      border: 1px solid var(--borde);
+      border-radius: var(--radio-lg);
+      padding: 1.35rem;
+      box-shadow: var(--sombra-sm);
+      margin-bottom: 1.25rem;
+    }
+
+    .banner-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      border-left: 5px solid var(--azul-primario);
+    }
+
+    .banner-info h2 {
+      font-size: 1.15rem;
+      color: var(--azul-primario);
+      margin-bottom: 0.35rem;
+    }
+
+    .banner-info p {
+      font-size: 0.9rem;
+      color: var(--texto-secundario);
+      max-width: 650px;
+    }
+
+    .rules-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .rule-box {
+      padding: 0.7rem 0.95rem;
+      border-radius: var(--radio-md);
+      font-size: 0.8rem;
+      max-width: 260px;
+    }
+
+    .rule-box.gold {
+      background-color: var(--dorado-claro);
+      border: 1px solid #FDE68A;
+      color: #78350F;
+    }
+
+    .rule-box.blue {
+      background-color: var(--azul-claro);
+      border: 1px solid var(--azul-borde);
+      color: var(--azul-oscuro);
+    }
+
+    .rule-box strong {
+      display: block;
+      margin-bottom: 0.15rem;
+      font-size: 0.82rem;
+    }
+
+    /* ==========================================================================
+       CONTROLES DE FILTRO Y COMBOBOX DE BÚSQUEDA EN TIEMPO REAL
+       ========================================================================== */
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1rem;
+      align-items: end;
+    }
+
+    .col-4 { grid-column: span 4; }
+    .col-5 { grid-column: span 5; }
+    .col-3 { grid-column: span 3; }
+
+    @media (max-width: 900px) {
+      .col-4, .col-5, .col-3 { grid-column: span 12; }
+    }
+
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--texto-secundario);
+      margin-bottom: 0.4rem;
+    }
+
+    .match-badge {
+      background-color: var(--azul-claro);
+      color: var(--azul-primario);
+      padding: 0.1rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .control-input, .control-select {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid #CBD5E1;
+      border-radius: var(--radio-md);
+      background-color: #F8FAFC;
+      color: var(--texto-principal);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .control-input:focus, .control-select:focus {
+      outline: none;
+      border-color: var(--azul-primario);
+      background-color: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(0, 58, 112, 0.14);
+    }
+
+    /* Combobox personalizado */
+    .combobox-wrapper {
+      position: relative;
+    }
+
+    .combobox-input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .combobox-icon-left {
+      position: absolute;
+      left: 0.8rem;
+      color: var(--texto-suave);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .combobox-input {
+      padding-left: 2.3rem;
+      padding-right: 4rem;
+      font-weight: 600;
+      color: var(--azul-primario);
+    }
+
+    .combobox-actions {
+      position: absolute;
+      right: 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    .icon-btn {
+      width: 26px;
+      height: 26px;
+      border: none;
+      background: transparent;
+      color: var(--texto-suave);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .icon-btn:hover {
+      background-color: #E2E8F0;
+      color: var(--texto-principal);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .combobox-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: var(--radio-md);
+      box-shadow: var(--sombra-lg);
+      max-height: 290px;
+      overflow-y: auto;
+      z-index: 50;
+    }
+
+    .combobox-option {
+      width: 100%;
+      text-align: left;
+      background: #FFFFFF;
+      border: none;
+      border-bottom: 1px solid #F1F5F9;
+      padding: 0.65rem 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      transition: background-color 0.1s ease;
+    }
+
+    .combobox-option:last-child {
+      border-bottom: none;
+    }
+
+    .combobox-option:hover, .combobox-option.highlighted {
+      background-color: var(--azul-claro);
+    }
+
+    .combobox-option.selected {
+      background-color: #EFF6FF;
+      border-left: 3px solid var(--azul-primario);
+    }
+
+    .opt-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--azul-primario);
+    }
+
+    .opt-sub {
+      font-size: 0.75rem;
+      color: var(--texto-suave);
+    }
+
+    .opt-score {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .opt-score-pill {
+      display: inline-block;
+      background-color: var(--azul-claro);
+      color: var(--azul-primario);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    .opt-score-period {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--texto-suave);
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       TARJETAS KPI Y ENCABEZADO DEL PROGRAMA SELECCIONADO
+       ========================================================================== */
+    .program-header-card {
+      background: linear-gradient(to right, #FFFFFF, var(--azul-claro));
+      border-left: 5px solid var(--dorado);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .faculty-tag {
+      display: inline-block;
+      background-color: var(--azul-primario);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.4rem;
+    }
+
+    .program-header-card h3 {
+      font-size: 1.35rem;
+      color: var(--azul-oscuro);
+      font-weight: 800;
+    }
+
+    .btn-primary {
+      background-color: var(--azul-primario);
+      color: #FFFFFF;
+      border: none;
+      padding: 0.65rem 1.1rem;
+      border-radius: var(--radio-md);
+      font-weight: 600;
+      font-size: 0.86rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--azul-oscuro);
+    }
+
+    .btn-secondary {
+      background-color: #FFFFFF;
+      color: var(--azul-primario);
+      border: 1px solid var(--azul-borde);
+      padding: 0.6rem 1rem;
+      border-radius: var(--radio-md);
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: all 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--azul-claro);
+    }
+
+    .btn-pdf {
+      background: linear-gradient(135deg, #B91C1C, #991B1B);
+      color: #FFFFFF;
+      border: none;
+      padding: 0.65rem 1.1rem;
+      border-radius: var(--radio-md);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: 0 3px 10px rgba(185, 28, 28, 0.25);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-pdf:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-select-toggle {
+      background-color: #F8FAFC;
+      color: var(--azul-primario);
+      border: 1.5px solid var(--azul-borde);
+      padding: 0.6rem 0.95rem;
+      border-radius: var(--radio-md);
+      font-weight: 700;
+      font-size: 0.84rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn-select-toggle.in-report {
+      background-color: var(--verde-claro);
+      border-color: var(--verde-borde);
+      color: var(--verde);
+    }
+
+    /* Bandeja flotante/fija de programas seleccionados para reporte PDF */
+    .report-tray-bar {
+      background: linear-gradient(90deg, var(--azul-oscuro), var(--azul-primario));
+      color: #FFFFFF;
+      border-radius: var(--radio-lg);
+      padding: 0.85rem 1.25rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      box-shadow: var(--sombra-md);
+      border-left: 5px solid var(--dorado);
+    }
+
+    .report-tray-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.45rem;
+    }
+
+    .tray-chip {
+      background-color: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .tray-chip button {
+      background: none;
+      border: none;
+      color: #FCD34D;
+      font-weight: 800;
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+
+    /* Tarjeta de Conexión Inteligente entre Dependencias */
+    .dependency-bridge-card {
+      background: linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%);
+      border: 1px solid var(--azul-borde);
+      border-left: 5px solid var(--azul-medio);
+    }
+
+    .bridge-flow {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 0.85rem;
+      align-items: center;
+      margin-top: 0.85rem;
+    }
+
+    @media (max-width: 820px) {
+      .bridge-flow { grid-template-columns: 1fr; }
+      .bridge-arrow { transform: rotate(90deg); text-align: center; }
+    }
+
+    .bridge-node {
+      background-color: #FFFFFF;
+      border: 1px solid var(--borde);
+      border-radius: var(--radio-md);
+      padding: 0.85rem 1rem;
+    }
+
+    .bridge-node-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--azul-medio);
+      letter-spacing: 0.04em;
+    }
+
+    .bridge-arrow {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--dorado-oscuro);
+      text-align: center;
+    }
+
+    .official-doc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--azul-primario);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-decoration: underline;
+      word-break: break-all;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (max-width: 850px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 480px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+
+    .kpi-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--borde);
+      border-radius: var(--radio-lg);
+      padding: 1.1rem 1.2rem;
+      box-shadow: var(--sombra-sm);
+    }
+
+    .kpi-card.highlight {
+      border-top: 4px solid var(--azul-primario);
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--texto-suave);
+      text-transform: uppercase;
+    }
+
+    .kpi-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--azul-primario);
+      margin: 0.25rem 0;
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--texto-secundario);
+    }
+
+    /* ==========================================================================
+       GRÁFICO SVG NATIVO Y TABLA DE HISTÓRICO
+       ========================================================================== */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 960px) {
+      .analytics-grid { grid-template-columns: 1fr; }
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--azul-oscuro);
+      margin-bottom: 0.25rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.82rem;
+      color: var(--texto-suave);
+      margin-bottom: 1rem;
+    }
+
+    .svg-chart-container {
+      width: 100%;
+      position: relative;
+      background: #FAFCFF;
+      border: 1px solid #E2E8F0;
+      border-radius: var(--radio-md);
+      padding: 0.75rem;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background-color: var(--azul-oscuro);
+      color: #FFFFFF;
+      padding: 0.45rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      box-shadow: var(--sombra-md);
+      z-index: 20;
+      white-space: nowrap;
+      transform: translate(-50%, -115%);
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 0.75rem;
+      font-size: 0.78rem;
+      color: var(--texto-secundario);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .dot-blue {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--azul-primario);
+    }
+
+    .line-red {
+      width: 16px;
+      height: 0;
+      border-top: 2px dashed var(--rojo);
+    }
+
+    .table-wrapper {
+      max-height: 360px;
+      overflow-y: auto;
+      border: 1px solid var(--borde);
+      border-radius: var(--radio-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    thead {
+      background-color: var(--azul-claro);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    th {
+      text-align: left;
+      padding: 0.65rem 0.85rem;
+      font-weight: 700;
+      color: var(--azul-oscuro);
+      border-bottom: 1px solid var(--azul-borde);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+
+    td {
+      padding: 0.6rem 0.85rem;
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    tbody tr:hover {
+      background-color: #F8FAFC;
+    }
+
+    tbody tr.row-active {
+      background-color: #FEF3C7;
+      font-weight: 700;
+    }
+
+    .trend-up { color: var(--rojo); font-weight: 600; font-size: 0.78rem; }
+    .trend-down { color: var(--verde); font-weight: 600; font-size: 0.78rem; }
+    .trend-same { color: var(--texto-suave); font-size: 0.78rem; }
+
+    /* ==========================================================================
+       SIMULADOR DE POSIBILIDADES
+       ========================================================================== */
+    .sim-hero {
+      max-width: 780px;
+      margin: 0 auto 1.25rem auto;
+      text-align: center;
+    }
+
+    .sim-hero h2 {
+      font-size: 1.35rem;
+      color: var(--azul-oscuro);
+      margin-bottom: 0.4rem;
+    }
+
+    .sim-hero p {
+      font-size: 0.9rem;
+      color: var(--texto-secundario);
+      margin-bottom: 1.2rem;
+    }
+
+    .sim-input-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
+    }
+
+    .sim-score-box {
+      width: 190px;
+      padding: 0.75rem 1rem;
+      font-size: 1.45rem;
+      font-weight: 800;
+      text-align: center;
+      color: var(--azul-primario);
+      border: 2px solid var(--azul-primario);
+      border-radius: var(--radio-md);
+      background-color: #F8FAFC;
+    }
+
+    .sim-score-box:focus {
+      outline: none;
+      background-color: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(0, 58, 112, 0.15);
+    }
+
+    .quick-chips {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+
+    .chip-btn {
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid #CBD5E1;
+      background-color: #F8FAFC;
+      color: var(--texto-principal);
+      font-weight: 600;
+      font-size: 0.78rem;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      background-color: var(--azul-claro);
+      border-color: var(--azul-primario);
+    }
+
+    .chip-btn.danger {
+      background-color: var(--rojo-claro);
+      border-color: var(--rojo-borde);
+      color: var(--rojo);
+    }
+
+    .chip-btn.success {
+      background-color: var(--verde-claro);
+      border-color: var(--verde-borde);
+      color: var(--verde);
+    }
+
+    /* Alertas de validación >= 180 y < 180 */
+    .alert-box {
+      border-radius: var(--radio-lg);
+      padding: 1.15rem 1.35rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.95rem;
+    }
+
+    .alert-box.valid {
+      background-color: var(--verde-claro);
+      border: 1.5px solid var(--verde-borde);
+      color: #064E3B;
+    }
+
+    .alert-box.invalid {
+      background-color: var(--rojo-claro);
+      border: 2px solid var(--rojo-borde);
+      color: #7F1D1D;
+    }
+
+    .alert-box.disclaimer {
+      background-color: var(--dorado-claro);
+      border: 1.5px solid #FCD34D;
+      color: #78350F;
+    }
+
+    .alert-icon {
+      font-size: 1.5rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .alert-box h4 {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 0.25rem;
+    }
+
+    .alert-box p {
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    /* Filtros dentro del simulador */
+    .sim-filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .sim-summary-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .sum-pill {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .sum-pill.high { background: var(--verde-claro); color: var(--verde); border: 1px solid var(--verde-borde); }
+    .sum-pill.mid { background: var(--dorado-claro); color: var(--dorado-oscuro); border: 1px solid #FDE68A; }
+    .sum-pill.low { background: #F1F5F9; color: var(--texto-secundario); border: 1px solid #CBD5E1; }
+
+    .sim-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 960px) {
+      .sim-cards-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 620px) {
+      .sim-cards-grid { grid-template-columns: 1fr; }
+    }
+
+    .sim-prog-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--borde);
+      border-radius: var(--radio-lg);
+      padding: 1.05rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+      box-shadow: var(--sombra-sm);
+    }
+
+    .sim-prog-card.status-high { border-top: 4px solid var(--verde); }
+    .sim-prog-card.status-mid { border-top: 4px solid var(--dorado); }
+    .sim-prog-card.status-low { border-top: 4px solid #94A3B8; }
+    .sim-prog-card.selected-for-pdf {
+      background-color: #F0FDF4;
+      border-color: var(--verde);
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.18);
+    }
+
+    .sim-card-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .pdf-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--azul-primario);
+      background-color: var(--azul-claro);
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .pdf-check-label input {
+      accent-color: var(--azul-primario);
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+    }
+
+    .status-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+      margin-bottom: 0.35rem;
+    }
+
+    .status-tag.high { background: var(--verde-claro); color: var(--verde); }
+    .status-tag.mid { background: var(--dorado-claro); color: var(--dorado-oscuro); }
+    .status-tag.low { background: #F1F5F9; color: var(--texto-secundario); }
+
+    .sim-prog-card h4 {
+      font-size: 0.98rem;
+      color: var(--azul-oscuro);
+      font-weight: 700;
+    }
+
+    .sim-prog-meta {
+      font-size: 0.78rem;
+      color: var(--texto-suave);
+    }
+
+    .sim-prog-metrics {
+      background-color: #F8FAFC;
+      border-radius: 8px;
+      padding: 0.6rem 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+
+    .diff-pos { color: var(--verde); font-weight: 800; }
+    .diff-neg { color: var(--rojo); font-weight: 800; }
+
+    /* ==========================================================================
+       GESTIÓN ADMINISTRATIVA (FUNCIONARIOS)
+       ========================================================================== */
+    .admin-login-card {
+      max-width: 440px;
+      margin: 1.5rem auto;
+      text-align: center;
+      padding: 2rem 1.5rem;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 850px) {
+      .admin-grid { grid-template-columns: 1fr; }
+    }
+
+    .form-group {
+      margin-bottom: 0.9rem;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    /* ==========================================================================
+       PANEL LATERAL ASISTENTE IA
+       ========================================================================== */
+    .ai-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 90;
+    }
+
+    .ai-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 410px;
+      background-color: #FFFFFF;
+      box-shadow: -8px 0 30px rgba(0, 0, 0, 0.2);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ai-drawer-header {
+      background: linear-gradient(135deg, var(--azul-primario), var(--azul-oscuro));
+      color: #FFFFFF;
+      padding: 1rem 1.15rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .ai-messages {
+      flex: 1;
+      padding: 1rem;
+      overflow-y: auto;
+      background-color: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .msg-bubble {
+      padding: 0.75rem 0.9rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      max-width: 88%;
+    }
+
+    .msg-bubble.bot {
+      background-color: #FFFFFF;
+      border: 1px solid var(--borde);
+      color: var(--texto-principal);
+      align-self: flex-start;
+      border-top-left-radius: 2px;
+    }
+
+    .msg-bubble.user {
+      background-color: var(--azul-primario);
+      color: #FFFFFF;
+      align-self: flex-end;
+      border-top-right-radius: 2px;
+    }
+
+    .ai-suggestions {
+      padding: 0.6rem 0.9rem;
+      background-color: #FFFFFF;
+      border-top: 1px solid var(--borde);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .ai-chip {
+      background-color: var(--azul-claro);
+      color: var(--azul-primario);
+      border: 1px solid var(--azul-borde);
+      border-radius: 999px;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .ai-chip:hover {
+      background-color: #D5E5F5;
+    }
+
+    .ai-input-bar {
+      padding: 0.75rem;
+      background-color: #FFFFFF;
+      border-top: 1px solid var(--borde);
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    /* Notificación Toast */
+    .toast-banner {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--azul-oscuro);
+      color: #FFFFFF;
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radio-md);
+      box-shadow: var(--sombra-lg);
+      font-size: 0.86rem;
+      font-weight: 600;
+      z-index: 120;
+      border-left: 4px solid var(--dorado);
+    }
+
+    footer {
+      background-color: #FFFFFF;
+      border-top: 1px solid var(--borde);
+      padding: 1.15rem 0;
+      font-size: 0.8rem;
+      color: var(--texto-suave);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra Superior Institucional -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <span><strong>UNIVERSIDAD DEL MAGDALENA</strong> · Grupo de Admisiones, Registro y Control Académico</span>
+      <div>
+        <span>Histórico: <strong id="top-latest-period">2026-I</strong> · </span>
+        <span class="badge-req">Requisito inscripción: &ge; 180 pts ICFES</span>
+        <span class="badge-sync" id="storage-sync-badge" title="Base de datos guardada localmente en el navegador">&#9679; localStorage activo</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cabecera Principal y Navegación -->
+  <header class="main-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand-group">
+          <div class="brand-shield">UM</div>
+          <div class="brand-text">
+            <h1>Consulta de Puntajes Mínimos ICFES · Cupo Regular</h1>
+            <p>Estadísticas históricas de admisión (2019-I a 2026-I) y orientación al aspirante</p>
+          </div>
+        </div>
+        <button type="button" class="btn-ai-trigger" onclick="toggleAIDrawer(true)">
+          <span>Asistente IA Admisiones</span>
+        </button>
+      </div>
+
+      <nav class="nav-tabs" role="tablist">
+        <button type="button" id="tab-btn-consulta" class="tab-btn active" onclick="switchTab('consulta')">
+          1. Consulta Histórica por Programa
+        </button>
+        <button type="button" id="tab-btn-simulador" class="tab-btn" onclick="switchTab('simulador')">
+          2. Simulador: ¿En qué programas tengo posibilidad?
+        </button>
+        <button type="button" id="tab-btn-admin" class="tab-btn" onclick="switchTab('admin')">
+          3. Gestión Administrativa (Funcionarios)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Bandeja Global de Programas Seleccionados para Reporte PDF Estandarizado -->
+    <div id="global-report-tray" class="report-tray-bar">
+      <div style="flex: 1; min-width: 240px;">
+        <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+          <strong style="font-size: 0.92rem;">&#128196; Bandeja de Reporte PDF Estandarizado</strong>
+          <span id="tray-count-badge" style="background: var(--dorado); color: var(--azul-oscuro); font-weight: 800; font-size: 0.75rem; padding: 0.12rem 0.55rem; border-radius: 999px;">0 seleccionados</span>
+        </div>
+        <div id="tray-empty-hint" style="font-size: 0.78rem; color: #CBD5E1; margin-top: 0.2rem;">
+          Marca programas en el <strong>Simulador</strong> o en <strong>Consulta Histórica</strong> para descargar su reporte oficial en PDF.
+        </div>
+        <div id="report-tray-chips" class="report-tray-chips"></div>
+      </div>
+
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+        <button type="button" class="btn-secondary" style="padding: 0.55rem 0.85rem; font-size: 0.8rem;" onclick="clearSelectedProgramsForPDF()">
+          Limpiar selección
+        </button>
+        <button type="button" class="btn-pdf" onclick="generateStandardizedPDFReport()">
+          &#11015; Descargar Reporte PDF Estandarizado
+        </button>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         PESTAÑA 1: CONSULTA HISTÓRICA POR PROGRAMA Y PERIODO
+         ====================================================================== -->
+    <section id="view-consulta" class="view-section active">
+      <div class="card banner-info">
+        <div>
+          <h2>Histórico de Puntajes Mínimos de Admitidos (Cupo Regular)</h2>
+          <p>Consulta los puntajes mínimos obtenidos en las pruebas ICFES Saber 11 por los aspirantes seleccionados en cupo regular desde <strong>2019-I hasta 2026-I</strong>.</p>
+          <div style="margin-top: 0.55rem;">
+            <a href="https://admisiones.unimagdalena.edu.co/filecomp/documentos/puntajes_minimos_ICFES_hasta_2026-II.pdf" target="_blank" rel="noopener noreferrer" class="official-doc-link">
+              &#128279; Documento oficial de referencia: puntajes_minimos_ICFES_hasta_2026-II.pdf &nearr;
+            </a>
+          </div>
+        </div>
+        <div class="rules-pills">
+          <div class="rule-box gold">
+            <strong>Requisito de Inscripción (&ge; 180 pts)</strong>
+            El aspirante debe acreditar mayor o igual a 180 puntos en el ICFES para inscribirse correctamente.
+          </div>
+          <div class="rule-box blue">
+            <strong>Criterio de Selección</strong>
+            Los cupos regulares se asignan ordenando los puntajes de mayor a menor en cada programa.
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel de Filtros con Combobox de Búsqueda en Tiempo Real -->
+      <div class="card">
+        <div class="filters-grid">
+          <div class="col-4">
+            <label for="filter-faculty" class="field-label">1. Filtrar por Facultad</label>
+            <select id="filter-faculty" class="control-select" onchange="onFacultyChange()">
+              <option value="ALL">Todas las Facultades</option>
+            </select>
+          </div>
+
+          <div class="col-5 combobox-wrapper" id="program-combobox-wrapper">
+            <div class="field-label">
+              <label for="program-search-input">2. Programa Académico (Buscador)</label>
+              <span id="program-match-counter" class="match-badge">22 programas</span>
+            </div>
+            <input type="hidden" id="filter-program" value="" />
+            <div class="combobox-input-box">
+              <span class="combobox-icon-left">&#128269;</span>
+              <input
+                type="text"
+                id="program-search-input"
+                class="control-input combobox-input"
+                autocomplete="off"
+                placeholder="Escribe para buscar programa (ej. Medicina, Sistemas)..."
+                onfocus="openProgramDropdown()"
+                oninput="onProgramSearchInput()"
+                onkeydown="handleProgramSearchKeydown(event)"
+              />
+              <div class="combobox-actions">
+                <button type="button" id="clear-program-search-btn" class="icon-btn hidden" title="Limpiar búsqueda" onclick="clearProgramSearch()">&times;</button>
+                <button type="button" class="icon-btn" title="Desplegar programas" onclick="toggleProgramDropdown()">&#9662;</button>
+              </div>
+            </div>
+            <div id="program-dropdown-list" class="combobox-dropdown hidden"></div>
+          </div>
+
+          <div class="col-3">
+            <label for="filter-period" class="field-label">3. Periodo Académico</label>
+            <select id="filter-period" class="control-select" onchange="renderConsultaView()">
+              <option value="ALL">Todos los periodos (Histórico)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Encabezado del Programa Seleccionado -->
+      <div class="card program-header-card">
+        <div>
+          <span id="prog-detail-faculty" class="faculty-tag">Facultad</span>
+          <h3 id="prog-detail-name">Programa Académico</h3>
+        </div>
+        <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center;">
+          <button type="button" id="btn-toggle-current-prog-pdf" class="btn-select-toggle" onclick="toggleCurrentProgramInPDF()">
+            + Agregar al Reporte PDF
+          </button>
+          <button type="button" class="btn-primary" onclick="goToSimulatorWithProgram()">
+            Evaluar mi puntaje en este programa &rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- Tarjetas KPI -->
+      <div class="kpi-grid">
+        <div class="kpi-card highlight">
+          <div class="kpi-label" id="kpi-latest-label">Último Corte (2026-I)</div>
+          <div class="kpi-value" id="kpi-latest-value">--</div>
+          <div class="kpi-sub">Puntaje mínimo admitido cupo regular</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Mínimo Histórico</div>
+          <div class="kpi-value" id="kpi-min-value">--</div>
+          <div class="kpi-sub" id="kpi-min-period">Periodo: --</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Máximo Histórico</div>
+          <div class="kpi-value" id="kpi-max-value">--</div>
+          <div class="kpi-sub" id="kpi-max-period">Periodo: --</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Promedio Histórico</div>
+          <div class="kpi-value" id="kpi-avg-value">--</div>
+          <div class="kpi-sub" id="kpi-count-periods">Basado en 15 periodos</div>
+        </div>
+      </div>
+
+      <!-- Gráfico SVG Nativo y Tabla Detallada -->
+      <div class="analytics-grid">
+        <div class="card">
+          <h4 class="section-title">Evolución Histórica de Puntajes Mínimos (SVG Interactivo)</h4>
+          <p class="section-subtitle">Pasa el cursor sobre cada punto para ver el puntaje exacto del periodo.</p>
+          <div id="svg-chart-wrapper" class="svg-chart-container">
+            <div id="chart-tooltip" class="chart-tooltip hidden"></div>
+            <svg id="history-svg-chart" viewBox="0 0 680 290" width="100%" height="290" preserveAspectRatio="xMidYMid meet"></svg>
+          </div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="dot-blue"></span> Puntaje mínimo admitido cupo regular</span>
+            <span class="legend-item"><span class="line-red"></span> Mínimo habilitante inscripción (&ge; 180 pts)</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4 class="section-title">Detalle por Periodo Académico</h4>
+          <p class="section-subtitle">Variación frente al periodo inmediatamente anterior.</p>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Periodo</th>
+                  <th>Puntaje Mín.</th>
+                  <th>Variación</th>
+                </tr>
+              </thead>
+              <tbody id="history-table-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 2: SIMULADOR DE POSIBILIDADES
+         ====================================================================== -->
+    <section id="view-simulador" class="view-section">
+      <div class="card">
+        <div class="sim-hero">
+          <h2>Simulador Orientativo: ¿En qué programas tengo posibilidad?</h2>
+          <p>Ingresa tu puntaje global obtenido en las pruebas ICFES Saber 11 para verificar si cumples el requisito mínimo de inscripción (&ge; 180 puntos) y compararlo con los cortes históricos.</p>
+
+          <div class="sim-input-row">
+            <input
+              type="number"
+              id="sim-score-input"
+              class="sim-score-box"
+              min="0"
+              max="500"
+              placeholder="Ej. 315"
+              oninput="runSimulator()"
+            />
+            <button type="button" class="btn-primary" onclick="runSimulator()">Evaluar mi puntaje</button>
+          </div>
+
+          <div class="quick-chips">
+            <span style="color: var(--texto-suave); font-weight: 600;">Ejemplos rápidos:</span>
+            <button type="button" class="chip-btn danger" onclick="setSimScore(175)">175 pts (&lt;180 No habilitado)</button>
+            <button type="button" class="chip-btn success" onclick="setSimScore(180)">180 pts (&ge;180 Habilitado)</button>
+            <button type="button" class="chip-btn" onclick="setSimScore(260)">260 pts</button>
+            <button type="button" class="chip-btn" onclick="setSimScore(315)">315 pts</button>
+            <button type="button" class="chip-btn" onclick="setSimScore(365)">365 pts</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resultado de Validación >= 180 -->
+      <div id="sim-eligibility-banner" class="hidden"></div>
+
+      <!-- Resultados de Programas y Aclaración Obligatoria -->
+      <div id="sim-results-container" class="hidden">
+        <div class="alert-box disclaimer">
+          <div class="alert-icon">&#9888;&#65039;</div>
+          <div>
+            <h4>Aviso Institucional Importante · Cálculo Referencial</h4>
+            <p>
+              Los resultados presentados a continuación corresponden a un <strong>cálculo orientativo basado en los puntajes mínimos de semestres anteriores (2019-I a <span id="sim-latest-period-label">2026-I</span>)</strong>.
+              La admisión y selección en semestres posteriores <strong>no está garantizada</strong> por este comparativo, ya que depende exclusivamente de los puntajes obtenidos por los aspirantes que se inscriban en cada periodo académico, quienes son seleccionados ordenando sus puntajes de <strong>mayor a menor</strong> hasta completar los cupos regulares disponibles por programa.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="sim-filter-bar">
+            <div class="sim-summary-pills" id="sim-summary-pills"></div>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+              <button type="button" class="btn-secondary" style="padding: 0.45rem 0.75rem; font-size: 0.78rem;" onclick="selectViableProgramsForPDF()">
+                &#9745; Seleccionar viables para PDF
+              </button>
+              <select id="sim-faculty-filter" class="control-select" style="width: auto; min-width: 190px;" onchange="runSimulator()">
+                <option value="ALL">Todas las Facultades</option>
+              </select>
+              <input
+                type="text"
+                id="sim-search-input"
+                class="control-input"
+                style="width: 210px;"
+                placeholder="Buscar programa..."
+                oninput="runSimulator()"
+              />
+            </div>
+          </div>
+
+          <div id="sim-cards-grid" class="sim-cards-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 3: GESTIÓN ADMINISTRATIVA Y CONEXIÓN ENTRE DEPENDENCIAS
+         ====================================================================== -->
+    <section id="view-admin" class="view-section">
+      <!-- Pantalla de Acceso PIN -->
+      <div id="admin-login-box" class="card admin-login-card">
+        <div style="font-size: 2rem; margin-bottom: 0.5rem;">&#128274;</div>
+        <h2 style="color: var(--azul-oscuro); margin-bottom: 0.35rem;">Acceso Funcionarios de Admisiones</h2>
+        <p style="font-size: 0.86rem; color: var(--texto-secundario); margin-bottom: 1.2rem;">
+          Módulo exclusivo para el ingreso y actualización de puntajes mínimos de corte por periodo académico.
+        </p>
+        <form onsubmit="handleAdminLogin(event)">
+          <div class="form-group">
+            <input
+              type="password"
+              id="admin-pin-input"
+              class="control-input"
+              style="text-align: center; font-size: 1.15rem; font-weight: 700; letter-spacing: 0.2em;"
+              placeholder="PIN (2026)"
+              required
+            />
+          </div>
+          <div style="display: flex; gap: 0.5rem; justify-content: center;">
+            <button type="submit" class="btn-primary">Ingresar al Panel</button>
+            <button type="button" class="btn-secondary" onclick="quickDemoLogin()">Autocompletar PIN (2026)</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Panel Administrativo Autenticado -->
+      <div id="admin-dashboard" class="hidden">
+        <div class="card" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <h2 style="font-size: 1.15rem; color: var(--azul-oscuro);">Panel de Actualización de Puntajes y Articulación Institucional</h2>
+            <p style="font-size: 0.85rem; color: var(--texto-secundario);">Los registros se persisten automáticamente en <code>localStorage</code> y articulan la publicación oficial.</p>
+          </div>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <button type="button" class="btn-pdf" onclick="generateConsolidatedOfficialPDF()">
+              &#11015; Exportar Consolidado Oficial PDF
+            </button>
+            <button type="button" class="btn-secondary" onclick="resetDatabaseToDefault()">Restaurar datos de prueba iniciales</button>
+            <button type="button" class="btn-primary" onclick="logoutAdmin()">Cerrar sesión</button>
+          </div>
+        </div>
+
+        <!-- Conexión Inteligente entre Dependencias -->
+        <div class="card dependency-bridge-card">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.75rem;">
+            <div>
+              <h3 class="section-title" style="color: var(--azul-primario);">&#128279; Conexión Inteligente entre Dependencias (Flujo Operativo)</h3>
+              <p style="font-size: 0.84rem; color: var(--texto-secundario);">
+                Articulación directa entre la gestión operativa de inscripción/selección y la publicación estadística oficial en el portal institucional:
+              </p>
+            </div>
+            <span id="bridge-last-sync" style="background: var(--verde-claro); color: var(--verde); border: 1px solid var(--verde-borde); font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 999px;">
+              Sincronizado con Registro y Control Académico
+            </span>
+          </div>
+
+          <div class="bridge-flow">
+            <div class="bridge-node">
+              <span class="bridge-node-tag">Área Origen · Gestión Operativa</span>
+              <h4 style="font-size: 0.92rem; color: var(--azul-oscuro); margin: 0.2rem 0;">Grupo de Admisiones, Registro y Control Académico</h4>
+              <p style="font-size: 0.78rem; color: var(--texto-secundario);">
+                Consolida los resultados de selección por cupo regular (ordenamiento de mayor a menor y validación &ge; 180 pts) e ingresa los cortes por periodo.
+              </p>
+            </div>
+
+            <div class="bridge-arrow" title="Entrega estandarizada de estadísticas">&#10145;</div>
+
+            <div class="bridge-node">
+              <span class="bridge-node-tag">Área Destino · Publicación y Control Académico</span>
+              <h4 style="font-size: 0.92rem; color: var(--azul-oscuro); margin: 0.2rem 0;">Admisiones, Registro y Control Académico (Repositorio Público)</h4>
+              <p style="font-size: 0.78rem; color: var(--texto-secundario); margin-bottom: 0.45rem;">
+                Producto oficial entregado y actualizado para consulta pública de aspirantes y familias:
+              </p>
+              <a href="https://admisiones.unimagdalena.edu.co/filecomp/documentos/puntajes_minimos_ICFES_hasta_2026-II.pdf" target="_blank" rel="noopener noreferrer" class="official-doc-link">
+                https://admisiones.unimagdalena.edu.co/filecomp/documentos/puntajes_minimos_ICFES_hasta_2026-II.pdf &nearr;
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-grid">
+          <!-- Formulario 1: Registrar o Actualizar Puntaje por Periodo -->
+          <div class="card">
+            <h3 class="section-title">1. Ingresar o Actualizar Puntaje por Periodo</h3>
+            <p class="section-subtitle">Selecciona un periodo existente o escribe uno nuevo (ej. 2026-II).</p>
+
+            <form onsubmit="handleSaveSingleScore(event)">
+              <div class="form-row-2 form-group">
+                <div>
+                  <label class="field-label" for="admin-period-input">Periodo Académico</label>
+                  <input type="text" id="admin-period-input" list="periods-datalist" class="control-input" placeholder="Ej. 2026-II" required />
+                  <datalist id="periods-datalist"></datalist>
+                </div>
+                <div>
+                  <label class="field-label" for="admin-score-value">Puntaje Mínimo (&ge;180)</label>
+                  <input type="number" id="admin-score-value" class="control-input" min="180" max="500" placeholder="Ej. 325" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="field-label">
+                  <label for="admin-program-select">Programa Académico</label>
+                  <input type="text" id="admin-program-filter" oninput="filterAdminProgramSelect()" placeholder="Filtrar programa..." style="font-size: 0.75rem; padding: 0.15rem 0.45rem; border: 1px solid #CBD5E1; border-radius: 6px;" />
+                </div>
+                <select id="admin-program-select" class="control-select" required></select>
+              </div>
+
+              <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+                Guardar Puntaje en el Histórico
+              </button>
+            </form>
+          </div>
+
+          <!-- Formulario 2: Crear Nuevo Programa Académico -->
+          <div class="card">
+            <h3 class="section-title">2. Agregar Nuevo Programa Ofertado</h3>
+            <p class="section-subtitle">Incorpora un nuevo programa al catálogo con su primer puntaje de corte.</p>
+
+            <form onsubmit="handleAddNewProgram(event)">
+              <div class="form-group">
+                <label class="field-label" for="new-prog-name">Nombre del Programa</label>
+                <input type="text" id="new-prog-name" class="control-input" placeholder="Ej. Ingeniería Mecánica" required />
+              </div>
+
+              <div class="form-group">
+                <label class="field-label" for="new-prog-faculty">Facultad</label>
+                <select id="new-prog-faculty" class="control-select">
+                  <option value="Ingeniería">Ingeniería</option>
+                  <option value="Ciencias de la Salud">Ciencias de la Salud</option>
+                  <option value="Ciencias Empresariales y Económicas">Ciencias Empresariales y Económicas</option>
+                  <option value="Humanidades">Humanidades</option>
+                  <option value="Ciencias Básicas">Ciencias Básicas</option>
+                  <option value="Ciencias de la Educación">Ciencias de la Educación</option>
+                </select>
+              </div>
+
+              <div class="form-row-2 form-group">
+                <div>
+                  <label class="field-label" for="new-prog-period">Periodo Inicial</label>
+                  <input type="text" id="new-prog-period" class="control-input" value="2026-I" required />
+                </div>
+                <div>
+                  <label class="field-label" for="new-prog-score">Puntaje Corte (&ge;180)</label>
+                  <input type="number" id="new-prog-score" class="control-input" min="180" max="500" placeholder="Ej. 305" required />
+                </div>
+              </div>
+
+              <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+                Agregar Programa al Sistema
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Panel Lateral Asistente IA -->
+  <div id="ai-drawer-backdrop" class="ai-drawer-backdrop hidden" onclick="toggleAIDrawer(false)"></div>
+  <aside id="ai-drawer" class="ai-drawer hidden" aria-label="Asistente Virtual IA">
+    <div class="ai-drawer-header">
+      <div>
+        <strong style="display: block; font-size: 0.95rem;">Asistente Virtual IA · Unimagdalena</strong>
+        <span style="font-size: 0.75rem; color: #CBD5E1;">Consultas sobre puntajes mínimos 2019-I a 2026-I</span>
+      </div>
+      <button type="button" class="icon-btn" style="color: #FFFFFF; font-size: 1.3rem;" onclick="toggleAIDrawer(false)">&times;</button>
+    </div>
+
+    <div id="ai-messages" class="ai-messages">
+      <div class="msg-bubble bot">
+        <strong>¡Hola! Soy el asistente de Admisiones Unimagdalena.</strong><br />
+        Puedo ayudarte a consultar el puntaje mínimo de cualquier programa (ej. <em>"Medicina"</em>, <em>"Ingeniería de Sistemas"</em>), verificar el requisito de <strong>&ge; 180 puntos</strong> o simular tus opciones si me escribes tu puntaje ICFES.
+      </div>
+    </div>
+
+    <div class="ai-suggestions">
+      <button type="button" class="ai-chip" onclick="sendQuickAI('¿Cuál es el puntaje de Medicina?')">Puntaje Medicina</button>
+      <button type="button" class="ai-chip" onclick="sendQuickAI('Tengo 180 puntos, ¿puedo inscribirme?')">Tengo 180 pts</button>
+      <button type="button" class="ai-chip" onclick="sendQuickAI('Tengo 320 puntos, ¿qué puedo estudiar?')">Simular 320 pts</button>
+      <button type="button" class="ai-chip" onclick="sendQuickAI('¿Cómo se asignan los cupos regulares?')">Reglas cupo regular</button>
+    </div>
+
+    <form class="ai-input-bar" onsubmit="handleAISubmit(event)">
+      <input type="text" id="ai-user-input" class="control-input" placeholder="Escribe tu consulta aquí..." required />
+      <button type="submit" class="btn-primary">Enviar</button>
+    </form>
+  </aside>
+
+  <!-- Notificación Toast -->
+  <div id="toast-banner" class="toast-banner hidden"></div>
+
+  <footer>
+    <div class="container">
+      Universidad del Magdalena · Grupo de Admisiones, Registro y Control Académico · Prototipo Institucional de Consulta ICFES
+    </div>
+  </footer>
+
+  <script>
+    // ==========================================================================
+    // 1. BASE DE DATOS INICIAL CON DATOS FICTICIOS DE PRUEBA (18 PROGRAMAS · 6 FACULTADES)
+    // ==========================================================================
+    const STORAGE_KEY = 'unimagdalena_icfes_prototype_v1';
+    const OFFICIAL_PDF_URL = 'https://admisiones.unimagdalena.edu.co/filecomp/documentos/puntajes_minimos_ICFES_hasta_2026-II.pdf';
+
+    const DEFAULT_PERIODS = [
+      '2019-I', '2019-II', '2020-I', '2020-II', '2021-I', '2021-II',
+      '2022-I', '2022-II', '2023-I', '2023-II', '2024-I', '2024-II',
+      '2025-I', '2025-II', '2026-I'
+    ];
+
+    const DEFAULT_PROGRAMS = [
+      {
+        id: 'medicina',
+        name: 'Medicina',
+        faculty: 'Ciencias de la Salud',
+        scores: { '2019-I': 378, '2019-II': 382, '2020-I': 380, '2020-II': 385, '2021-I': 388, '2021-II': 390, '2022-I': 392, '2022-II': 394, '2023-I': 395, '2023-II': 396, '2024-I': 398, '2024-II': 397, '2025-I': 399, '2025-II': 401, '2026-I': 402 }
+      },
+      {
+        id: 'enfermeria',
+        name: 'Enfermería',
+        faculty: 'Ciencias de la Salud',
+        scores: { '2019-I': 312, '2019-II': 315, '2020-I': 310, '2020-II': 318, '2021-I': 320, '2021-II': 322, '2022-I': 325, '2022-II': 324, '2023-I': 328, '2023-II': 330, '2024-I': 332, '2024-II': 331, '2025-I': 334, '2025-II': 335, '2026-I': 336 }
+      },
+      {
+        id: 'odontologia',
+        name: 'Odontología',
+        faculty: 'Ciencias de la Salud',
+        scores: { '2019-I': 328, '2019-II': 330, '2020-I': 326, '2020-II': 332, '2021-I': 335, '2021-II': 338, '2022-I': 340, '2022-II': 342, '2023-I': 344, '2023-II': 345, '2024-I': 347, '2024-II': 346, '2025-I': 349, '2025-II': 350, '2026-I': 352 }
+      },
+      {
+        id: 'psicologia',
+        name: 'Psicología',
+        faculty: 'Ciencias de la Salud',
+        scores: { '2019-I': 318, '2019-II': 320, '2020-I': 316, '2020-II': 321, '2021-I': 324, '2021-II': 326, '2022-I': 328, '2022-II': 327, '2023-I': 330, '2023-II': 332, '2024-I': 333, '2024-II': 334, '2025-I': 336, '2025-II': 337, '2026-I': 338 }
+      },
+      {
+        id: 'ing-sistemas',
+        name: 'Ingeniería de Sistemas',
+        faculty: 'Ingeniería',
+        scores: { '2019-I': 305, '2019-II': 308, '2020-I': 310, '2020-II': 315, '2021-I': 320, '2021-II': 324, '2022-I': 328, '2022-II': 332, '2023-I': 335, '2023-II': 338, '2024-I': 340, '2024-II': 342, '2025-I': 345, '2025-II': 346, '2026-I': 348 }
+      },
+      {
+        id: 'ing-civil',
+        name: 'Ingeniería Civil',
+        faculty: 'Ingeniería',
+        scores: { '2019-I': 315, '2019-II': 318, '2020-I': 312, '2020-II': 316, '2021-I': 318, '2021-II': 320, '2022-I': 322, '2022-II': 321, '2023-I': 324, '2023-II': 325, '2024-I': 326, '2024-II': 325, '2025-I': 328, '2025-II': 329, '2026-I': 330 }
+      },
+      {
+        id: 'ing-industrial',
+        name: 'Ingeniería Industrial',
+        faculty: 'Ingeniería',
+        scores: { '2019-I': 308, '2019-II': 310, '2020-I': 306, '2020-II': 310, '2021-I': 312, '2021-II': 315, '2022-I': 317, '2022-II': 316, '2023-I': 319, '2023-II': 320, '2024-I': 322, '2024-II': 321, '2025-I': 324, '2025-II': 325, '2026-I': 326 }
+      },
+      {
+        id: 'ing-electronica',
+        name: 'Ingeniería Electrónica',
+        faculty: 'Ingeniería',
+        scores: { '2019-I': 295, '2019-II': 298, '2020-I': 292, '2020-II': 296, '2021-I': 300, '2021-II': 302, '2022-I': 305, '2022-II': 304, '2023-I': 308, '2023-II': 310, '2024-I': 311, '2024-II': 310, '2025-I': 313, '2025-II': 314, '2026-I': 315 }
+      },
+      {
+        id: 'ing-ambiental',
+        name: 'Ingeniería Ambiental y Sanitaria',
+        faculty: 'Ingeniería',
+        scores: { '2019-I': 285, '2019-II': 288, '2020-I': 282, '2020-II': 286, '2021-I': 288, '2021-II': 290, '2022-I': 292, '2022-II': 291, '2023-I': 294, '2023-II': 295, '2024-I': 296, '2024-II': 295, '2025-I': 298, '2025-II': 299, '2026-I': 300 }
+      },
+      {
+        id: 'ing-pesquera',
+        name: 'Ingeniería Pesquera',
+        faculty: 'Ingeniería',
+        scores: { '2019-I': 242, '2019-II': 245, '2020-I': 238, '2020-II': 240, '2021-I': 244, '2021-II': 246, '2022-I': 248, '2022-II': 247, '2023-I': 250, '2023-II': 252, '2024-I': 254, '2024-II': 253, '2025-I': 255, '2025-II': 256, '2026-I': 258 }
+      },
+      {
+        id: 'derecho',
+        name: 'Derecho',
+        faculty: 'Humanidades',
+        scores: { '2019-I': 320, '2019-II': 322, '2020-I': 318, '2020-II': 324, '2021-I': 326, '2021-II': 328, '2022-I': 330, '2022-II': 331, '2023-I': 334, '2023-II': 335, '2024-I': 337, '2024-II': 336, '2025-I': 339, '2025-II': 340, '2026-I': 342 }
+      },
+      {
+        id: 'cine',
+        name: 'Cine y Audiovisuales',
+        faculty: 'Humanidades',
+        scores: { '2019-I': 292, '2019-II': 295, '2020-I': 290, '2020-II': 294, '2021-I': 296, '2021-II': 298, '2022-I': 300, '2022-II': 299, '2023-I': 302, '2023-II': 304, '2024-I': 305, '2024-II': 304, '2025-I': 306, '2025-II': 308, '2026-I': 310 }
+      },
+      {
+        id: 'administracion',
+        name: 'Administración de Empresas',
+        faculty: 'Ciencias Empresariales y Económicas',
+        scores: { '2019-I': 278, '2019-II': 280, '2020-I': 275, '2020-II': 279, '2021-I': 282, '2021-II': 284, '2022-I': 286, '2022-II': 285, '2023-I': 288, '2023-II': 290, '2024-I': 291, '2024-II': 290, '2025-I': 292, '2025-II': 294, '2026-I': 295 }
+      },
+      {
+        id: 'contaduria',
+        name: 'Contaduría Pública',
+        faculty: 'Ciencias Empresariales y Económicas',
+        scores: { '2019-I': 274, '2019-II': 276, '2020-I': 270, '2020-II': 275, '2021-I': 278, '2021-II': 280, '2022-I': 282, '2022-II': 281, '2023-I': 284, '2023-II': 285, '2024-I': 286, '2024-II': 285, '2025-I': 288, '2025-II': 289, '2026-I': 290 }
+      },
+      {
+        id: 'negocios-int',
+        name: 'Negocios Internacionales',
+        faculty: 'Ciencias Empresariales y Económicas',
+        scores: { '2019-I': 296, '2019-II': 298, '2020-I': 294, '2020-II': 298, '2021-I': 302, '2021-II': 304, '2022-I': 306, '2022-II': 305, '2023-I': 308, '2023-II': 310, '2024-I': 312, '2024-II': 311, '2025-I': 314, '2025-II': 315, '2026-I': 316 }
+      },
+      {
+        id: 'biologia',
+        name: 'Biología',
+        faculty: 'Ciencias Básicas',
+        scores: { '2019-I': 288, '2019-II': 290, '2020-I': 286, '2020-II': 289, '2021-I': 292, '2021-II': 294, '2022-I': 296, '2022-II': 295, '2023-I': 298, '2023-II': 300, '2024-I': 301, '2024-II': 300, '2025-I': 302, '2025-II': 304, '2026-I': 305 }
+      },
+      {
+        id: 'lic-infantil',
+        name: 'Licenciatura en Educación Infantil',
+        faculty: 'Ciencias de la Educación',
+        scores: { '2019-I': 240, '2019-II': 242, '2020-I': 238, '2020-II': 241, '2021-I': 244, '2021-II': 246, '2022-I': 248, '2022-II': 247, '2023-I': 250, '2023-II': 252, '2024-I': 253, '2024-II': 252, '2025-I': 254, '2025-II': 255, '2026-I': 256 }
+      },
+      {
+        id: 'lic-lenguas',
+        name: 'Licenciatura en Lenguas Extranjeras',
+        faculty: 'Ciencias de la Educación',
+        scores: { '2019-I': 290, '2019-II': 292, '2020-I': 288, '2020-II': 291, '2021-I': 294, '2021-II': 296, '2022-I': 298, '2022-II': 297, '2023-I': 300, '2023-II': 302, '2024-I': 304, '2024-II': 303, '2025-I': 305, '2025-II': 306, '2026-I': 308 }
+      }
+    ];
+
+    let db = { periods: [], programs: [], selectedForPDF: [] };
+    let isAdminAuthenticated = false;
+    let comboboxFilteredPrograms = [];
+    let comboboxHighlightedIndex = -1;
+
+    // ==========================================================================
+    // 2. PERSISTENCIA EN LOCALSTORAGE Y GESTIÓN DE SELECCIÓN PARA PDF
+    // ==========================================================================
+    function normalizeText(str) {
+      return (str || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function loadDatabase() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed.periods) && Array.isArray(parsed.programs)) {
+            db = {
+              periods: parsed.periods,
+              programs: parsed.programs,
+              selectedForPDF: Array.isArray(parsed.selectedForPDF) ? parsed.selectedForPDF : []
+            };
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn('Error leyendo localStorage:', err);
+      }
+      db = {
+        periods: [...DEFAULT_PERIODS],
+        programs: JSON.parse(JSON.stringify(DEFAULT_PROGRAMS)),
+        selectedForPDF: ['medicina', 'ing-sistemas', 'derecho']
+      };
+      saveDatabase();
+    }
+
+    function saveDatabase() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+        const badge = document.getElementById('storage-sync-badge');
+        if (badge) {
+          const now = new Date();
+          const hhmm = now.toTimeString().slice(0, 5);
+          badge.textContent = `● Guardado local (${hhmm})`;
+        }
+      } catch (err) {
+        console.warn('No se pudo guardar en localStorage:', err);
+      }
+      updateGlobalLabels();
+      renderReportTray();
+    }
+
+    function resetDatabaseToDefault() {
+      localStorage.removeItem(STORAGE_KEY);
+      loadDatabase();
+      populateFacultyDropdowns();
+      populatePeriodDropdown();
+      onFacultyChange();
+      refreshAdminControls();
+      renderReportTray();
+      showToast('Datos ficticios de prueba restaurados en localStorage.');
+    }
+
+    function updateGlobalLabels() {
+      const latest = db.periods[db.periods.length - 1] || '2026-I';
+      document.getElementById('top-latest-period').textContent = latest;
+      document.getElementById('sim-latest-period-label').textContent = latest;
+    }
+
+    /**
+     * Calcula estadísticas históricas ordenadas cronológicamente para un programa.
+     * Retorna { entries, latest, min, max, avg } y asegura que siempre existan valores seguros.
+     */
+    function getProgramStats(program) {
+      const orderedPeriods = [...new Set([...db.periods, ...Object.keys(program.scores || {})])];
+      const entries = orderedPeriods
+        .filter(period => program.scores && typeof program.scores[period] === 'number' && !isNaN(program.scores[period]))
+        .map(period => ({ period, score: Number(program.scores[period]) }));
+
+      if (entries.length === 0) {
+        const fallbackPeriod = db.periods[db.periods.length - 1] || '2026-I';
+        const fallbackItem = { period: fallbackPeriod, score: 180 };
+        return {
+          entries: [fallbackItem],
+          latest: fallbackItem,
+          min: fallbackItem,
+          max: fallbackItem,
+          avg: 180
+        };
+      }
+
+      const latest = entries[entries.length - 1];
+      let min = entries[0];
+      let max = entries[0];
+      let sum = 0;
+
+      entries.forEach(item => {
+        if (item.score < min.score) min = item;
+        if (item.score > max.score) max = item;
+        sum += item.score;
+      });
+
+      const avg = Math.round((sum / entries.length) * 10) / 10;
+      return { entries, latest, min, max, avg };
+    }
+
+    function switchTab(tabName) {
+      ['consulta', 'simulador', 'admin'].forEach(name => {
+        const btn = document.getElementById(`tab-btn-${name}`);
+        const view = document.getElementById(`view-${name}`);
+        if (btn) btn.classList.toggle('active', name === tabName);
+        if (view) view.classList.toggle('active', name === tabName);
+      });
+
+      if (tabName === 'consulta') {
+        renderConsultaView();
+      } else if (tabName === 'simulador') {
+        runSimulator();
+      } else if (tabName === 'admin') {
+        refreshAdminControls();
+      }
+    }
+
+    let toastTimeoutId = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast-banner');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      if (toastTimeoutId) clearTimeout(toastTimeoutId);
+      toastTimeoutId = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3600);
+    }
+
+    function toggleProgramInPDF(progId) {
+      const idx = db.selectedForPDF.indexOf(progId);
+      if (idx === -1) {
+        db.selectedForPDF.push(progId);
+        showToast('Programa agregado a la bandeja de Reporte PDF.');
+      } else {
+        db.selectedForPDF.splice(idx, 1);
+        showToast('Programa retirado de la bandeja de Reporte PDF.');
+      }
+      saveDatabase();
+      updateCurrentProgramPDFButton();
+      if (document.getElementById('view-simulador').classList.contains('active')) {
+        runSimulator();
+      }
+    }
+
+    function toggleCurrentProgramInPDF() {
+      const progId = document.getElementById('filter-program').value;
+      if (progId) toggleProgramInPDF(progId);
+    }
+
+    function updateCurrentProgramPDFButton() {
+      const btn = document.getElementById('btn-toggle-current-prog-pdf');
+      const progId = document.getElementById('filter-program').value;
+      if (!btn || !progId) return;
+      const isSelected = db.selectedForPDF.includes(progId);
+      btn.classList.toggle('in-report', isSelected);
+      btn.innerHTML = isSelected ? '&#10003; En Reporte PDF (Quitar)' : '+ Agregar al Reporte PDF';
+    }
+
+    function clearSelectedProgramsForPDF() {
+      db.selectedForPDF = [];
+      saveDatabase();
+      updateCurrentProgramPDFButton();
+      if (document.getElementById('view-simulador').classList.contains('active')) {
+        runSimulator();
+      }
+      showToast('Bandeja de selección para PDF limpiada.');
+    }
+
+    function selectViableProgramsForPDF() {
+      const raw = document.getElementById('sim-score-input').value.trim();
+      const score = Number(raw);
+      if (!raw || isNaN(score) || score < 180) {
+        showToast('Ingresa primero un puntaje habilitado (>= 180) para seleccionar los viables.');
+        return;
+      }
+      const viableIds = db.programs
+        .filter(p => {
+          const st = getProgramStats(p);
+          return st.latest && score >= st.latest.score;
+        })
+        .map(p => p.id);
+
+      db.selectedForPDF = [...new Set([...db.selectedForPDF, ...viableIds])];
+      saveDatabase();
+      updateCurrentProgramPDFButton();
+      runSimulator();
+      showToast(`${viableIds.length} programa(s) viable(s) seleccionados para el Reporte PDF.`);
+    }
+
+    function renderReportTray() {
+      const validIds = db.selectedForPDF.filter(id => db.programs.some(p => p.id === id));
+      db.selectedForPDF = validIds;
+
+      const countBadge = document.getElementById('tray-count-badge');
+      const emptyHint = document.getElementById('tray-empty-hint');
+      const chipsBox = document.getElementById('report-tray-chips');
+
+      countBadge.textContent = `${validIds.length} ${validIds.length === 1 ? 'programa' : 'programas'}`;
+      emptyHint.classList.toggle('hidden', validIds.length > 0);
+
+      chipsBox.innerHTML = validIds.map(id => {
+        const prog = db.programs.find(p => p.id === id);
+        if (!prog) return '';
+        return `
+          <span class="tray-chip">
+            <span>${prog.name}</span>
+            <button type="button" title="Quitar del reporte" onclick="toggleProgramInPDF('${prog.id}')">&times;</button>
+          </span>
+        `;
+      }).join('');
+    }
+
+    // ==========================================================================
+    // 3. GENERADOR NATIVO DE ARCHIVO PDF ESTANDARIZADO (SIN LIBRERÍAS EXTERNAS)
+    // ==========================================================================
+    function sanitizePdfAscii(text) {
+      const map = {
+        'á': 'a', 'é': 'e', 'í': 'i', 'ó': 'o', 'ú': 'u',
+        'Á': 'A', 'É': 'E', 'Í': 'I', 'Ó': 'O', 'Ú': 'U',
+        'ñ': 'n', 'Ñ': 'N', 'ü': 'u', 'Ü': 'U',
+        '≥': '>=', '≤': '<=', '·': '-', '•': '*', '—': '-', '–': '-'
+      };
+      return (text || '')
+        .toString()
+        .replace(/[áéíóúÁÉÍÓÚñÑüÜ≥≤·•—–]/g, ch => map[ch] || ch)
+        .replace(/[^\x20-\x7E]/g, ' ')
+        .replace(/\\/g, '\\\\')
+        .replace(/\(/g, '\\(')
+        .replace(/\)/g, '\\)');
+    }
+
+    function generateStandardizedPDFReport(overridePrograms = null, customFilename = null) {
+      const targetPrograms = overridePrograms || db.programs.filter(p => db.selectedForPDF.includes(p.id));
+
+      if (!targetPrograms || targetPrograms.length === 0) {
+        showToast('Selecciona al menos un programa académico para generar el Reporte PDF.');
+        return;
+      }
+
+      const simRaw = document.getElementById('sim-score-input')?.value.trim();
+      const simScore = simRaw !== '' && !isNaN(Number(simRaw)) ? Number(simRaw) : null;
+      const latestPeriod = db.periods[db.periods.length - 1] || '2026-I';
+      const emissionDate = new Date().toLocaleString('es-CO', {
+        year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'
+      });
+
+      // Construcción de páginas en formato PDF 1.4 estándar (Carta: 612 x 792 pt)
+      const pagesStreams = [];
+      let currentOps = [];
+      let y = 740;
+
+      function addHeader(pageNum) {
+        // Banda superior azul Unimagdalena (#003A70 -> RGB 0, 0.227, 0.439)
+        currentOps.push('0 0.227 0.439 rg');
+        currentOps.push('36 710 540 52 re f');
+        // Línea dorada inferior (#F59E0B -> RGB 0.96, 0.62, 0.04)
+        currentOps.push('0.96 0.62 0.04 rg');
+        currentOps.push('36 706 540 4 re f');
+
+        // Textos blancos en cabecera
+        currentOps.push('1 1 1 rg');
+        currentOps.push('BT /F2 13 Tf 48 742 Td (UNIVERSIDAD DEL MAGDALENA) Tj ET');
+        currentOps.push('BT /F1 9 Tf 48 727 Td (Grupo de Admisiones, Registro y Control Academico) Tj ET');
+        currentOps.push(`BT /F1 8.5 Tf 430 742 Td (Emision: ${sanitizePdfAscii(emissionDate)}) Tj ET`);
+        currentOps.push(`BT /F2 8.5 Tf 495 727 Td (Pagina ${pageNum}) Tj ET`);
+
+        y = 686;
+        currentOps.push('0.06 0.09 0.16 rg');
+        currentOps.push('BT /F2 11.5 Tf 36 ' + y + ' Td (REPORTE ESTANDARIZADO DE PUNTAJES MINIMOS ICFES - CUPO REGULAR) Tj ET');
+        y -= 15;
+        currentOps.push('0.28 0.33 0.41 rg');
+        currentOps.push(`BT /F1 8.5 Tf 36 ${y} Td (Historico de referencia: 2019-I a ${sanitizePdfAscii(latestPeriod)} | Requisito minimo de inscripcion: >= 180 puntos) Tj ET`);
+        y -= 12;
+        currentOps.push(`BT /F1 8 Tf 36 ${y} Td (Fuente articulada: admisiones.unimagdalena.edu.co/filecomp/documentos/puntajes_minimos_ICFES_hasta_2026-II.pdf) Tj ET`);
+        y -= 16;
+
+        if (simScore !== null) {
+          const statusLabel = simScore >= 180
+            ? `Puntaje evaluado del aspirante: ${simScore} puntos (HABILITADO >= 180 pts)`
+            : `Puntaje evaluado del aspirante: ${simScore} puntos (NO HABILITADO < 180 pts)`;
+          currentOps.push('0.91 0.94 0.98 rg');
+          currentOps.push(`36 ${y - 5} 540 18 re f`);
+          currentOps.push('0 0.227 0.439 rg');
+          currentOps.push(`BT /F2 9 Tf 44 ${y} Td (${sanitizePdfAscii(statusLabel)}) Tj ET`);
+          y -= 24;
+        }
+
+        // Encabezado de tabla
+        currentOps.push('0.90 0.94 0.98 rg');
+        currentOps.push(`36 ${y - 5} 540 18 re f`);
+        currentOps.push('0 0.15 0.30 rg');
+        currentOps.push(`BT /F2 8.5 Tf 42 ${y} Td (PROGRAMA ACADEMICO) Tj ET`);
+        currentOps.push(`BT /F2 8.5 Tf 245 ${y} Td (FACULTAD) Tj ET`);
+        currentOps.push(`BT /F2 8.5 Tf 395 ${y} Td (MIN/MAX) Tj ET`);
+        currentOps.push(`BT /F2 8.5 Tf 455 ${y} Td (CORTE ${sanitizePdfAscii(latestPeriod)}) Tj ET`);
+        currentOps.push(`BT /F2 8.5 Tf 515 ${y} Td (ESTADO) Tj ET`);
+        y -= 20;
+      }
+
+      function addFooterDisclaimer() {
+        currentOps.push('0.996 0.953 0.780 rg');
+        currentOps.push('36 38 540 44 re f');
+        currentOps.push('0.47 0.21 0.06 rg');
+        currentOps.push('BT /F2 8 Tf 44 68 Td (NOTA ACLARATORIA INSTITUCIONAL - CALCULO REFERENCIAL:) Tj ET');
+        currentOps.push('BT /F1 7.5 Tf 44 57 Td (Este reporte constituye un calculo orientativo basado en los puntajes minimos de semestres anteriores. La seleccion en semestres) Tj ET');
+        currentOps.push('BT /F1 7.5 Tf 44 47 Td (posteriores depende exclusivamente de los puntajes obtenidos por los aspirantes inscritos en cada periodo, ordenados de mayor a menor.) Tj ET');
+      }
+
+      let pageNumber = 1;
+      addHeader(pageNumber);
+
+      targetPrograms.forEach((prog, index) => {
+        if (y < 110) {
+          addFooterDisclaimer();
+          pagesStreams.push(currentOps.join('\n'));
+          currentOps = [];
+          pageNumber++;
+          addHeader(pageNumber);
+        }
+
+        const st = getProgramStats(prog);
+        const latestVal = st.latest ? st.latest.score : 0;
+        const minMaxVal = st.min && st.max ? `${st.min.score} / ${st.max.score}` : '--';
+
+        let evalText = 'Referencia';
+        if (simScore !== null) {
+          if (simScore < 180) evalText = 'Req <180';
+          else if (simScore >= latestVal) evalText = `+${simScore - latestVal} Viable`;
+          else if (simScore >= latestVal - 15) evalText = `${simScore - latestVal} Comp.`;
+          else evalText = `${simScore - latestVal} Bajo`;
+        }
+
+        // Fila alterna suave
+        if (index % 2 === 1) {
+          currentOps.push('0.97 0.98 0.99 rg');
+          currentOps.push(`36 ${y - 4} 540 16 re f`);
+        }
+
+        const progNameShort = sanitizePdfAscii(prog.name).slice(0, 36);
+        const facNameShort = sanitizePdfAscii(prog.faculty).slice(0, 26);
+
+        currentOps.push('0.06 0.09 0.16 rg');
+        currentOps.push(`BT /F2 8.5 Tf 42 ${y} Td (${progNameShort}) Tj ET`);
+        currentOps.push('0.28 0.33 0.41 rg');
+        currentOps.push(`BT /F1 8 Tf 245 ${y} Td (${facNameShort}) Tj ET`);
+        currentOps.push(`BT /F1 8 Tf 395 ${y} Td (${sanitizePdfAscii(minMaxVal)}) Tj ET`);
+        currentOps.push('0 0.227 0.439 rg');
+        currentOps.push(`BT /F2 8.5 Tf 462 ${y} Td (${latestVal} pts) Tj ET`);
+        currentOps.push(`BT /F2 8 Tf 515 ${y} Td (${sanitizePdfAscii(evalText)}) Tj ET`);
+
+        // Línea divisoria
+        currentOps.push('0.89 0.91 0.94 RG 0.5 w');
+        currentOps.push(`36 ${y - 4} m 576 ${y - 4} l S`);
+        y -= 18;
+      });
+
+      addFooterDisclaimer();
+      pagesStreams.push(currentOps.join('\n'));
+
+      // Ensamblaje binario del PDF 1.4 válido
+      const objects = [];
+      objects.push('1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj');
+      // Placeholder para /Pages (obj 2)
+      objects.push('');
+      objects.push('3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj');
+      objects.push('4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj');
+
+      const pageObjIds = [];
+      let nextObjId = 5;
+
+      pagesStreams.forEach(streamContent => {
+        const pageObjId = nextObjId++;
+        const contentObjId = nextObjId++;
+        pageObjIds.push(`${pageObjId} 0 R`);
+
+        objects.push(
+          `${pageObjId} 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${contentObjId} 0 R >> endobj`
+        );
+        objects.push(
+          `${contentObjId} 0 obj << /Length ${streamContent.length} >> stream\n${streamContent}\nendstream endobj`
+        );
+      });
+
+      objects[1] = `2 0 obj << /Type /Pages /Kids [ ${pageObjIds.join(' ')} ] /Count ${pageObjIds.length} >> endobj`;
+
+      let pdf = '%PDF-1.4\n';
+      const offsets = [0];
+
+      objects.forEach(obj => {
+        offsets.push(pdf.length);
+        pdf += obj + '\n';
+      });
+
+      const xrefOffset = pdf.length;
+      pdf += `xref\n0 ${objects.length + 1}\n`;
+      pdf += '0000000000 65535 f \n';
+      for (let i = 1; i < offsets.length; i++) {
+        pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+      }
+      pdf += `trailer << /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`;
+
+      const blob = new Blob([pdf], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = customFilename || `Reporte_Puntajes_ICFES_Unimagdalena_${latestPeriod}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+      showToast(`Reporte PDF descargado (${targetPrograms.length} programa(s)).`);
+    }
+
+    function generateConsolidatedOfficialPDF() {
+      const latestPeriod = db.periods[db.periods.length - 1] || '2026-I';
+      generateStandardizedPDFReport(
+        db.programs,
+        `puntajes_minimos_ICFES_hasta_${latestPeriod}_Unimagdalena.pdf`
+      );
+    }
+
+    // ==========================================================================
+    // 4. PESTAÑA 1: COMBOBOX BUSCADOR Y CONSULTA HISTÓRICA
+    // ==========================================================================
+    function populateFacultyDropdowns() {
+      const faculties = [...new Set(db.programs.map(p => p.faculty))].sort();
+      ['filter-faculty', 'sim-faculty-filter'].forEach(selectId => {
+        const sel = document.getElementById(selectId);
+        const currentVal = sel.value;
+        sel.innerHTML = '<option value="ALL">Todas las Facultades</option>';
+        faculties.forEach(f => {
+          sel.innerHTML += `<option value="${f}">${f}</option>`;
+        });
+        if (faculties.includes(currentVal)) sel.value = currentVal;
+      });
+    }
+
+    function populatePeriodDropdown() {
+      const sel = document.getElementById('filter-period');
+      const currentVal = sel.value;
+      sel.innerHTML = '<option value="ALL">Todos los periodos (Histórico)</option>';
+      [...db.periods].reverse().forEach(p => {
+        sel.innerHTML += `<option value="${p}">${p}</option>`;
+      });
+      if (db.periods.includes(currentVal)) sel.value = currentVal;
+    }
+
+    function getProgramsInActiveFaculty() {
+      const fac = document.getElementById('filter-faculty').value;
+      return fac === 'ALL' ? db.programs : db.programs.filter(p => p.faculty === fac);
+    }
+
+    function onFacultyChange() {
+      const available = getProgramsInActiveFaculty();
+      const currentId = document.getElementById('filter-program').value;
+      const target = available.find(p => p.id === currentId) || available[0];
+      if (target) {
+        selectProgramFromCombobox(target.id, false);
+      }
+      renderProgramDropdownList('');
+      renderConsultaView();
+    }
+
+    function openProgramDropdown() {
+      const input = document.getElementById('program-search-input');
+      const currentProg = db.programs.find(p => p.id === document.getElementById('filter-program').value);
+      const query = (currentProg && input.value.trim() === currentProg.name) ? '' : input.value;
+      renderProgramDropdownList(query);
+      document.getElementById('program-dropdown-list').classList.remove('hidden');
+    }
+
+    function closeProgramDropdown() {
+      document.getElementById('program-dropdown-list').classList.add('hidden');
+      comboboxHighlightedIndex = -1;
+    }
+
+    function toggleProgramDropdown() {
+      const list = document.getElementById('program-dropdown-list');
+      if (list.classList.contains('hidden')) {
+        document.getElementById('program-search-input').focus();
+        openProgramDropdown();
+      } else {
+        closeProgramDropdown();
+      }
+    }
+
+    function clearProgramSearch() {
+      const input = document.getElementById('program-search-input');
+      input.value = '';
+      document.getElementById('clear-program-search-btn').classList.add('hidden');
+      renderProgramDropdownList('');
+      document.getElementById('program-dropdown-list').classList.remove('hidden');
+      input.focus();
+    }
+
+    function onProgramSearchInput() {
+      const input = document.getElementById('program-search-input');
+      document.getElementById('clear-program-search-btn').classList.toggle('hidden', input.value.trim().length === 0);
+      comboboxHighlightedIndex = 0;
+      renderProgramDropdownList(input.value);
+      document.getElementById('program-dropdown-list').classList.remove('hidden');
+    }
+
+    function renderProgramDropdownList(rawQuery) {
+      const listEl = document.getElementById('program-dropdown-list');
+      const counterEl = document.getElementById('program-match-counter');
+      const basePrograms = getProgramsInActiveFaculty();
+      const q = normalizeText(rawQuery || '').trim();
+
+      comboboxFilteredPrograms = q
+        ? basePrograms.filter(p => normalizeText(p.name).includes(q) || normalizeText(p.faculty).includes(q))
+        : basePrograms;
+
+      counterEl.textContent = `${comboboxFilteredPrograms.length} ${comboboxFilteredPrograms.length === 1 ? 'programa' : 'programas'}`;
+
+      if (comboboxFilteredPrograms.length === 0) {
+        listEl.innerHTML = `<div style="padding: 1rem; text-align: center; font-size: 0.84rem; color: var(--texto-suave);">No se encontraron programas con "<strong>${rawQuery}</strong>".</div>`;
+        return;
+      }
+
+      const activeId = document.getElementById('filter-program').value;
+      listEl.innerHTML = comboboxFilteredPrograms.map((prog, idx) => {
+        const stats = getProgramStats(prog);
+        const isSelected = prog.id === activeId;
+        const isHighlighted = idx === comboboxHighlightedIndex;
+        return `
+          <button
+            type="button"
+            class="combobox-option ${isSelected ? 'selected' : ''} ${isHighlighted ? 'highlighted' : ''}"
+            onclick="selectProgramFromCombobox('${prog.id}', true)"
+          >
+            <div>
+              <div class="opt-title">${prog.name}</div>
+              <div class="opt-sub">${prog.faculty}</div>
+            </div>
+            <div class="opt-score">
+              <span class="opt-score-pill">${stats.latest ? stats.latest.score + ' pts' : '--'}</span>
+              <span class="opt-score-period">${stats.latest ? stats.latest.period : ''}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectProgramFromCombobox(progId, triggerRender = true) {
+      const prog = db.programs.find(p => p.id === progId);
+      if (!prog) return;
+      document.getElementById('filter-program').value = prog.id;
+      const input = document.getElementById('program-search-input');
+      input.value = prog.name;
+      document.getElementById('clear-program-search-btn').classList.remove('hidden');
+      closeProgramDropdown();
+      if (triggerRender) renderConsultaView();
+    }
+
+    function handleProgramSearchKeydown(e) {
+      const listEl = document.getElementById('program-dropdown-list');
+      if (e.key === 'Escape') {
+        closeProgramDropdown();
+        return;
+      }
+      if (listEl.classList.contains('hidden')) {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') openProgramDropdown();
+        return;
+      }
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (comboboxFilteredPrograms.length > 0) {
+          comboboxHighlightedIndex = (comboboxHighlightedIndex + 1) % comboboxFilteredPrograms.length;
+          renderProgramDropdownList(document.getElementById('program-search-input').value);
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (comboboxFilteredPrograms.length > 0) {
+          comboboxHighlightedIndex = (comboboxHighlightedIndex - 1 + comboboxFilteredPrograms.length) % comboboxFilteredPrograms.length;
+          renderProgramDropdownList(document.getElementById('program-search-input').value);
+        }
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        const target = comboboxFilteredPrograms[comboboxHighlightedIndex >= 0 ? comboboxHighlightedIndex : 0];
+        if (target) selectProgramFromCombobox(target.id, true);
+      }
+    }
+
+    function renderConsultaView() {
+      const progId = document.getElementById('filter-program').value;
+      const selectedPeriod = document.getElementById('filter-period').value;
+      const program = db.programs.find(p => p.id === progId) || db.programs[0];
+      if (!program) return;
+
+      document.getElementById('prog-detail-faculty').textContent = program.faculty;
+      document.getElementById('prog-detail-name').textContent = program.name;
+      updateCurrentProgramPDFButton();
+
+      const stats = getProgramStats(program);
+      if (!stats.latest) return;
+
+      // Si hay un periodo específico seleccionado en el filtro, destacarlo en la tarjeta principal
+      if (selectedPeriod !== 'ALL' && program.scores[selectedPeriod] !== undefined) {
+        document.getElementById('kpi-latest-label').textContent = `Corte Periodo ${selectedPeriod}`;
+        document.getElementById('kpi-latest-value').textContent = `${program.scores[selectedPeriod]} pts`;
+      } else {
+        document.getElementById('kpi-latest-label').textContent = `Último Corte (${stats.latest.period})`;
+        document.getElementById('kpi-latest-value').textContent = `${stats.latest.score} pts`;
+      }
+
+      document.getElementById('kpi-min-value').textContent = `${stats.min.score} pts`;
+      document.getElementById('kpi-min-period').textContent = `Periodo: ${stats.min.period}`;
+      document.getElementById('kpi-max-value').textContent = `${stats.max.score} pts`;
+      document.getElementById('kpi-max-period').textContent = `Periodo: ${stats.max.period}`;
+      document.getElementById('kpi-avg-value').textContent = `${stats.avg} pts`;
+      document.getElementById('kpi-count-periods').textContent = `Basado en ${stats.entries.length} periodos`;
+
+      renderSVGHistoryChart(stats.entries, selectedPeriod);
+      renderHistoryTable(stats.entries, selectedPeriod);
+    }
+
+    // Gráfico SVG Nativo Interactivo (sin dependencias externas)
+    function renderSVGHistoryChart(entries, highlightPeriod) {
+      const svg = document.getElementById('history-svg-chart');
+      const W = 680;
+      const H = 290;
+      const padL = 46;
+      const padR = 20;
+      const padT = 22;
+      const padB = 46;
+      const chartW = W - padL - padR;
+      const chartH = H - padT - padB;
+
+      const scores = entries.map(e => e.score);
+      const minY = Math.min(160, Math.min(...scores) - 15);
+      const maxY = Math.max(420, Math.max(...scores) + 15);
+
+      const getX = (i) => entries.length === 1 ? padL + chartW / 2 : padL + (i / (entries.length - 1)) * chartW;
+      const getY = (val) => padT + chartH - ((val - minY) / (maxY - minY)) * chartH;
+
+      let svgContent = '';
+
+      // Líneas de cuadrícula horizontal
+      const ticks = [180, 240, 300, 360, 420];
+      ticks.forEach(t => {
+        if (t >= minY && t <= maxY) {
+          const y = getY(t);
+          svgContent += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E2E8F0" stroke-width="1" />`;
+          svgContent += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748B">${t}</text>`;
+        }
+      });
+
+      // Línea base roja punteada de 180 puntos
+      const y180 = getY(180);
+      svgContent += `<line x1="${padL}" y1="${y180}" x2="${W - padR}" y2="${y180}" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="6,5" />`;
+      svgContent += `<text x="${W - padR}" y="${y180 - 6}" text-anchor="end" font-size="10.5" font-weight="700" fill="#DC2626">Mínimo habilitante: 180 pts</text>`;
+
+      // Área y polilínea principal
+      const points = entries.map((e, i) => `${getX(i)},${getY(e.score)}`);
+      if (entries.length > 1) {
+        const areaPoints = `${getX(0)},${padT + chartH} ${points.join(' ')} ${getX(entries.length - 1)},${padT + chartH}`;
+        svgContent += `<polygon points="${areaPoints}" fill="rgba(0, 58, 112, 0.08)" />`;
+        svgContent += `<polyline fill="none" stroke="#003A70" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${points.join(' ')}" />`;
+      }
+
+      // Puntos y etiquetas del eje X
+      entries.forEach((e, i) => {
+        const x = getX(i);
+        const y = getY(e.score);
+        const isHighlighted = highlightPeriod === e.period;
+        const r = isHighlighted ? 7 : 4.5;
+        const fill = isHighlighted ? '#F59E0B' : '#003A70';
+
+        // Etiqueta periodo (alternar si hay muchos para legibilidad)
+        if (entries.length <= 10 || i % 2 === 0 || i === entries.length - 1 || isHighlighted) {
+          svgContent += `<text x="${x}" y="${H - 16}" text-anchor="middle" font-size="10.5" font-weight="${isHighlighted ? '700' : '500'}" fill="${isHighlighted ? '#003A70' : '#475569'}">${e.period}</text>`;
+        }
+
+        // Círculo interactivo
+        svgContent += `
+          <circle
+            cx="${x}"
+            cy="${y}"
+            r="${r}"
+            fill="${fill}"
+            stroke="#FFFFFF"
+            stroke-width="2"
+            style="cursor: pointer;"
+            onmouseenter="showChartTooltip(event, '${e.period}', ${e.score})"
+            onmouseleave="hideChartTooltip()"
+          />
+        `;
+      });
+
+      svg.innerHTML = svgContent;
+    }
+
+    function showChartTooltip(evt, period, score) {
+      const tip = document.getElementById('chart-tooltip');
+      const wrapper = document.getElementById('svg-chart-wrapper');
+      const rect = wrapper.getBoundingClientRect();
+      tip.innerHTML = `<strong>${period}</strong>: ${score} puntos`;
+      tip.style.left = `${evt.clientX - rect.left}px`;
+      tip.style.top = `${evt.clientY - rect.top}px`;
+      tip.classList.remove('hidden');
+    }
+
+    function hideChartTooltip() {
+      document.getElementById('chart-tooltip').classList.add('hidden');
+    }
+
+    function renderHistoryTable(entries, highlightPeriod) {
+      const tbody = document.getElementById('history-table-tbody');
+      const reversed = [...entries].reverse();
+      tbody.innerHTML = reversed.map((item, idx) => {
+        const prev = reversed[idx + 1];
+        let trendHtml = '<span class="trend-same">Base</span>';
+        if (prev) {
+          const diff = item.score - prev.score;
+          if (diff > 0) trendHtml = `<span class="trend-up">+${diff} pts &#9650;</span>`;
+          else if (diff < 0) trendHtml = `<span class="trend-down">${diff} pts &#9660;</span>`;
+          else trendHtml = '<span class="trend-same">0 pts =</span>';
+        }
+        const rowClass = item.period === highlightPeriod ? 'row-active' : '';
+        return `
+          <tr class="${rowClass}">
+            <td>${item.period}</td>
+            <td><strong>${item.score} pts</strong></td>
+            <td>${trendHtml}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function goToSimulatorWithProgram() {
+      const progId = document.getElementById('filter-program').value;
+      const prog = db.programs.find(p => p.id === progId);
+      switchTab('simulador');
+      if (prog) {
+        document.getElementById('sim-search-input').value = prog.name;
+        runSimulator();
+      }
+    }
+
+    // ==========================================================================
+    // 5. PESTAÑA 2: SIMULADOR DE POSIBILIDADES (REGLA >= 180 EXACTA)
+    // ==========================================================================
+    function setSimScore(val) {
+      document.getElementById('sim-score-input').value = val;
+      runSimulator();
+    }
+
+    function runSimulator() {
+      const raw = document.getElementById('sim-score-input').value.trim();
+      const banner = document.getElementById('sim-eligibility-banner');
+      const resultsBox = document.getElementById('sim-results-container');
+
+      if (raw === '') {
+        banner.classList.add('hidden');
+        resultsBox.classList.add('hidden');
+        return;
+      }
+
+      const score = Number(raw);
+      if (isNaN(score) || score < 0 || score > 500) {
+        banner.classList.remove('hidden');
+        banner.innerHTML = `
+          <div class="alert-box invalid">
+            <div class="alert-icon">&#10060;</div>
+            <div>
+              <h4>Puntaje fuera de rango</h4>
+              <p>Por favor ingresa un puntaje global ICFES válido entre <strong>0 y 500 puntos</strong>.</p>
+            </div>
+          </div>
+        `;
+        resultsBox.classList.add('hidden');
+        return;
+      }
+
+      // VALIDACIÓN EXACTA: < 180 NO HABILITADO (ROJO) | >= 180 HABILITADO (VERDE)
+      if (score < 180) {
+        banner.classList.remove('hidden');
+        banner.innerHTML = `
+          <div class="alert-box invalid">
+            <div class="alert-icon">&#9940;</div>
+            <div>
+              <h4>No cumple requisito mínimo de inscripción (&lt; 180 puntos) · Evaluado: ${score} pts</h4>
+              <p>
+                Para formalizar correctamente la inscripción en la <strong>Universidad del Magdalena</strong>, el aspirante debe acreditar un puntaje <strong>mayor o igual a 180 puntos (&ge; 180)</strong> en las pruebas ICFES Saber 11. Con <strong>${score} puntos</strong> no es posible habilitar la inscripción en cupo regular.
+              </p>
+            </div>
+          </div>
+        `;
+        resultsBox.classList.add('hidden');
+        return;
+      }
+
+      // score >= 180 (incluyendo 180 exactamente)
+      banner.classList.remove('hidden');
+      banner.innerHTML = `
+        <div class="alert-box valid">
+          <div class="alert-icon">&#9989;</div>
+          <div>
+            <h4>Puntaje habilitado para inscripción (&ge; 180 puntos) · Evaluado: ${score} pts</h4>
+            <p>
+              Cumples con el requisito institucional obligatorio de tener <strong>mayor o igual a 180 puntos</strong> para inscribirte correctamente. Revisa a continuación el comparativo referencial frente al último corte histórico de cada programa.
+            </p>
+          </div>
+        </div>
+      `;
+
+      resultsBox.classList.remove('hidden');
+
+      const facFilter = document.getElementById('sim-faculty-filter').value;
+      const searchQ = normalizeText(document.getElementById('sim-search-input').value).trim();
+
+      const filteredPrograms = db.programs.filter(p => {
+        const matchFac = facFilter === 'ALL' || p.faculty === facFilter;
+        const matchText = !searchQ || normalizeText(p.name).includes(searchQ) || normalizeText(p.faculty).includes(searchQ);
+        return matchFac && matchText;
+      });
+
+      let countHigh = 0;
+      let countMid = 0;
+      let countLow = 0;
+
+      const evaluated = filteredPrograms.map(prog => {
+        const stats = getProgramStats(prog);
+        const latestScore = stats.latest ? stats.latest.score : 0;
+        const diff = score - latestScore;
+        let status = 'low';
+        let label = 'Por debajo del último corte';
+
+        if (diff >= 0) {
+          status = 'high';
+          label = 'Alta posibilidad histórica';
+          countHigh++;
+        } else if (diff >= -15) {
+          status = 'mid';
+          label = 'Posibilidad competitiva';
+          countMid++;
+        } else {
+          status = 'low';
+          label = 'Por debajo del último corte';
+          countLow++;
+        }
+
+        return { prog, stats, latestScore, diff, status, label };
+      });
+
+      // Ordenar: primero alta posibilidad, luego competitiva, luego por menor diferencia
+      const orderMap = { high: 1, mid: 2, low: 3 };
+      evaluated.sort((a, b) => {
+        if (orderMap[a.status] !== orderMap[b.status]) return orderMap[a.status] - orderMap[b.status];
+        return b.diff - a.diff;
+      });
+
+      document.getElementById('sim-summary-pills').innerHTML = `
+        <span class="sum-pill high">Alta posibilidad: ${countHigh}</span>
+        <span class="sum-pill mid">Competitiva (-15 pts): ${countMid}</span>
+        <span class="sum-pill low">Por debajo del corte: ${countLow}</span>
+      `;
+
+      const grid = document.getElementById('sim-cards-grid');
+      if (evaluated.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 2rem; color: var(--texto-suave);">No se encontraron programas con los filtros aplicados.</div>`;
+        return;
+      }
+
+      grid.innerHTML = evaluated.map(item => {
+        const diffText = item.diff >= 0 ? `+${item.diff} pts sobre el corte` : `${item.diff} pts bajo el corte`;
+        const diffClass = item.diff >= 0 ? 'diff-pos' : 'diff-neg';
+        const isChecked = db.selectedForPDF.includes(item.prog.id);
+        return `
+          <div class="sim-prog-card status-${item.status} ${isChecked ? 'selected-for-pdf' : ''}">
+            <div>
+              <div class="sim-card-top-row">
+                <span class="status-tag ${item.status}">${item.label}</span>
+                <label class="pdf-check-label" title="Incluir en el Reporte PDF estandarizado">
+                  <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleProgramInPDF('${item.prog.id}')" />
+                  <span>PDF</span>
+                </label>
+              </div>
+              <h4>${item.prog.name}</h4>
+              <div class="sim-prog-meta">${item.prog.faculty}</div>
+            </div>
+            <div>
+              <div class="sim-prog-metrics">
+                <span>Último corte (${item.stats.latest.period}): <strong>${item.latestScore}</strong></span>
+                <span class="${diffClass}">${diffText}</span>
+              </div>
+              <div style="margin-top: 0.55rem; text-align: right;">
+                <button type="button" class="btn-secondary" style="padding: 0.35rem 0.7rem; font-size: 0.76rem;" onclick="inspectProgramFromSim('${item.prog.id}')">
+                  Ver histórico completo &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function inspectProgramFromSim(progId) {
+      document.getElementById('filter-faculty').value = 'ALL';
+      selectProgramFromCombobox(progId, false);
+      switchTab('consulta');
+    }
+
+    // ==========================================================================
+    // 6. PESTAÑA 3: GESTIÓN ADMINISTRATIVA (FUNCIONARIOS)
+    // ==========================================================================
+    function quickDemoLogin() {
+      document.getElementById('admin-pin-input').value = '2026';
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const pin = document.getElementById('admin-pin-input').value.trim();
+      if (pin === '2026') {
+        isAdminAuthenticated = true;
+        document.getElementById('admin-login-box').classList.add('hidden');
+        document.getElementById('admin-dashboard').classList.remove('hidden');
+        refreshAdminControls();
+        showToast('Sesión administrativa iniciada correctamente.');
+      } else {
+        showToast('PIN incorrecto. Usa el PIN institucional 2026.');
+      }
+    }
+
+    function logoutAdmin() {
+      isAdminAuthenticated = false;
+      document.getElementById('admin-dashboard').classList.add('hidden');
+      document.getElementById('admin-login-box').classList.remove('hidden');
+      document.getElementById('admin-pin-input').value = '';
+    }
+
+    function refreshAdminControls() {
+      if (!isAdminAuthenticated) return;
+      filterAdminProgramSelect();
+      const datalist = document.getElementById('periods-datalist');
+      datalist.innerHTML = db.periods.map(p => `<option value="${p}">`).join('');
+    }
+
+    function filterAdminProgramSelect() {
+      const q = normalizeText(document.getElementById('admin-program-filter')?.value || '').trim();
+      const sel = document.getElementById('admin-program-select');
+      const currentVal = sel.value;
+      const filtered = q
+        ? db.programs.filter(p => normalizeText(p.name).includes(q) || normalizeText(p.faculty).includes(q))
+        : db.programs;
+
+      sel.innerHTML = filtered.map(p => `<option value="${p.id}">${p.name} (${p.faculty})</option>`).join('');
+      if (filtered.some(p => p.id === currentVal)) sel.value = currentVal;
+    }
+
+    function handleSaveSingleScore(e) {
+      e.preventDefault();
+      const period = document.getElementById('admin-period-input').value.trim().toUpperCase();
+      const progId = document.getElementById('admin-program-select').value;
+      const score = Number(document.getElementById('admin-score-value').value);
+
+      if (!/^\d{4}-(I|II)$/.test(period)) {
+        showToast('Formato de periodo inválido. Ejemplo válido: 2026-II');
+        return;
+      }
+      if (isNaN(score) || score < 180 || score > 500) {
+        showToast('El puntaje mínimo debe ser mayor o igual a 180 y máximo 500.');
+        return;
+      }
+
+      const program = db.programs.find(p => p.id === progId);
+      if (!program) return;
+
+      if (!db.periods.includes(period)) {
+        db.periods.push(period);
+        db.periods.sort();
+      }
+      program.scores[period] = score;
+
+      saveDatabase();
+      populatePeriodDropdown();
+      refreshAdminControls();
+      document.getElementById('admin-score-value').value = '';
+      showToast(`Guardado en localStorage y articulado con Registro y Control: ${program.name} (${period}) = ${score} pts.`);
+    }
+
+    function handleAddNewProgram(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-prog-name').value.trim();
+      const faculty = document.getElementById('new-prog-faculty').value;
+      const period = document.getElementById('new-prog-period').value.trim().toUpperCase();
+      const score = Number(document.getElementById('new-prog-score').value);
+
+      if (!/^\d{4}-(I|II)$/.test(period)) {
+        showToast('Formato de periodo inválido. Ejemplo válido: 2026-I');
+        return;
+      }
+      if (isNaN(score) || score < 180 || score > 500) {
+        showToast('El puntaje de corte debe ser mayor o igual a 180 puntos.');
+        return;
+      }
+
+      const id = normalizeText(name).replace(/[^a-z0-9]+/g, '-') + '-' + Date.now().toString().slice(-3);
+      if (!db.periods.includes(period)) {
+        db.periods.push(period);
+        db.periods.sort();
+      }
+
+      db.programs.push({
+        id,
+        name,
+        faculty,
+        scores: { [period]: score }
+      });
+
+      saveDatabase();
+      populateFacultyDropdowns();
+      populatePeriodDropdown();
+      refreshAdminControls();
+      document.getElementById('new-prog-name').value = '';
+      document.getElementById('new-prog-score').value = '';
+      showToast(`Programa "${name}" guardado en localStorage y sincronizado con Registro y Control.`);
+    }
+
+    // ==========================================================================
+    // 7. ASISTENTE VIRTUAL DE IA INTEGRADO
+    // ==========================================================================
+    function toggleAIDrawer(open) {
+      document.getElementById('ai-drawer').classList.toggle('hidden', !open);
+      document.getElementById('ai-drawer-backdrop').classList.toggle('hidden', !open);
+      if (open) document.getElementById('ai-user-input').focus();
+    }
+
+    function sendQuickAI(text) {
+      document.getElementById('ai-user-input').value = text;
+      handleAISubmit(new Event('submit'));
+    }
+
+    function handleAISubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('ai-user-input');
+      const query = input.value.trim();
+      if (!query) return;
+
+      appendAIMessage(query, 'user');
+      input.value = '';
+
+      const reply = generateAIResponse(query);
+      setTimeout(() => {
+        appendAIMessage(reply, 'bot');
+      }, 220);
+    }
+
+    function appendAIMessage(html, sender) {
+      const box = document.getElementById('ai-messages');
+      const div = document.createElement('div');
+      div.className = `msg-bubble ${sender}`;
+      div.innerHTML = html;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function generateAIResponse(rawQuery) {
+      const q = normalizeText(rawQuery);
+
+      // 1. Buscar si menciona un programa específico
+      const matchedProg = db.programs.find(p => q.includes(normalizeText(p.name)));
+      if (matchedProg) {
+        const st = getProgramStats(matchedProg);
+        return `
+          <strong>${matchedProg.name}</strong> (${matchedProg.faculty})<br/>
+          &bull; Último corte (${st.latest.period}): <strong>${st.latest.score} puntos</strong><br/>
+          &bull; Mínimo histórico (${st.min.period}): <strong>${st.min.score} puntos</strong><br/>
+          &bull; Máximo histórico (${st.max.period}): <strong>${st.max.score} puntos</strong><br/>
+          <span style="font-size: 0.76rem; color: var(--texto-suave);">Recuerda: los cupos regulares se asignan ordenando los puntajes de mayor a menor.</span>
+        `;
+      }
+
+      // 2. Detectar si el usuario consulta con un puntaje numérico
+      const numMatch = q.match(/\b([0-4]?\d{2}|500)\b/);
+      if (numMatch) {
+        const pts = Number(numMatch[1]);
+        if (pts < 180) {
+          return `
+            <strong style="color: var(--rojo);">Puntaje de ${pts} puntos: No habilitado</strong><br/>
+            Para inscribirte en la Universidad del Magdalena necesitas un puntaje <strong>mayor o igual a 180 puntos (&ge; 180)</strong> en las pruebas ICFES Saber 11.
+          `;
+        }
+        const viable = db.programs.filter(p => {
+          const st = getProgramStats(p);
+          return st.latest && pts >= st.latest.score;
+        });
+        if (viable.length === 0) {
+          return `
+            <strong>Con ${pts} puntos cumples el requisito de inscripción (&ge; 180 pts).</strong><br/>
+            Sin embargo, tu puntaje está por debajo del último corte (${db.periods[db.periods.length - 1]}) en los programas registrados. Puedes explorar opciones competitivas en la pestaña <strong>Simulador</strong>.
+          `;
+        }
+        const names = viable.slice(0, 6).map(p => `${p.name} (${getProgramStats(p).latest.score})`).join(', ');
+        return `
+          <strong>Con ${pts} puntos (Habilitado &ge; 180 pts):</strong><br/>
+          Superas el último corte histórico en <strong>${viable.length} programa(s)</strong>, entre ellos: <strong>${names}</strong>.<br/>
+          <span style="font-size: 0.75rem; color: #78350F;"><em>Nota:</em> Es un cálculo referencial de semestres anteriores; la selección futura depende de los puntajes de los aspirantes inscritos en la convocatoria.</span>
+        `;
+      }
+
+      // 3. Reglas de inscripción o cupo regular
+      if (q.includes('180') || q.includes('inscrib') || q.includes('cupo') || q.includes('seleccion')) {
+        return `
+          <strong>Reglas de Inscripción y Cupo Regular:</strong><br/>
+          1. Debes tener un puntaje ICFES <strong>mayor o igual a 180 puntos (&ge; 180)</strong> para inscribirte correctamente.<br/>
+          2. En cada programa se ordenan los aspirantes inscritos de <strong>mayor a menor puntaje</strong> hasta asignar todos los cupos regulares disponibles.
+        `;
+      }
+
+      return `
+        Puedo informarte sobre los puntajes mínimos de los <strong>${db.programs.length} programas</strong> de la Universidad del Magdalena (2019-I a ${db.periods[db.periods.length - 1]}).<br/>
+        Prueba escribir el nombre de un programa (ej. <em>"Derecho"</em> o <em>"Ingeniería Civil"</em>) o tu puntaje ICFES (ej. <em>"Tengo 310 puntos"</em>).
+      `;
+    }
+
+    // ==========================================================================
+    // 8. INICIALIZACIÓN DE LA APLICACIÓN
+    // ==========================================================================
+    window.onload = function () {
+      loadDatabase();
+      updateGlobalLabels();
+      populateFacultyDropdowns();
+      populatePeriodDropdown();
+      onFacultyChange();
+      renderReportTray();
+
+      document.addEventListener('click', function (e) {
+        const wrapper = document.getElementById('program-combobox-wrapper');
+        if (wrapper && !wrapper.contains(e.target)) {
+          closeProgramDropdown();
+        }
+      });
+    };
+  </script>
+</body>
+</html>
